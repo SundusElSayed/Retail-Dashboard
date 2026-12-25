@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LOTUS | Retail Intelligence</title>
+<meta name="claude:search" content="Interactive retail business intelligence dashboard for 2024 to 2025 sales in EGP. Filter and explore sales, profit, regions, discounts, categories and products in a dark executive theme.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Sora:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script defer src="echarts.min.js"></script>
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0a1122;--c:#122042;--e:#1b2d55;--t:#7DB7FF;--g:#C7DBFF;--l:#8B93F8;--x:#F3F5F9;--m:#9BA9BA;--r:#F28BA8;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--x);font:13px Manrope,system-ui,sans-serif}main{max-width:1440px;margin:auto;padding:20px}
+h1,h2,h3,.v{font-family:Sora,system-ui,sans-serif;font-weight:600;margin:0}h1{font-size:22px;letter-spacing:.18em}h2{font-size:15px}p{margin:4px 0;color:var(--m)}
+header,nav,.head{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+button,select,input{font:inherit;color:var(--x);background:var(--e);border:1px solid #304778;border-radius:8px;padding:7px 10px}button{cursor:pointer}button[aria-pressed=true]{background:#3565c9;color:#fff}:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+details{background:#0f1a36;border-radius:12px;padding:12px 16px;margin:16px 0}summary{cursor:pointer;font-weight:600}
+#f{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}label{color:var(--m);display:grid;gap:4px;min-width:0}
+#chips button{margin:0 6px 6px 0;border-color:#5b8def}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-bottom:16px}.card{grid-column:span 6;background:var(--c);border-radius:14px;padding:18px;min-width:0}.w{grid-column:span 12}
+#kpi{grid-template-columns:1.6fr 1fr 1fr 1fr}.k{grid-column:auto}.k.hero{grid-row:span 2;background:linear-gradient(150deg,#1f4083,var(--c));display:flex;flex-direction:column;justify-content:center}.k:nth-child(2){grid-column:span 2}.v{font-size:23px;margin:6px 0}.hero .v{font-size:clamp(30px,3.6vw,48px)}.up{color:var(--t)}.dn{color:var(--r)}
+.ch{height:320px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{padding:7px 9px;text-align:right;border-bottom:1px solid #27396a}td:first-child,th:first-child{text-align:left}th{cursor:pointer;color:var(--m)}tr[data-v]{cursor:pointer}
+.ins{grid-column:span 3;border-top:3px solid var(--l)}.ins.good{border-color:#5b8def}.ins.risk{border-color:var(--r)}
+@media(max-width:1000px){.card,.ins{grid-column:span 6}.w{grid-column:span 12}#kpi{grid-template-columns:1fr 1fr}.k.hero,.k:nth-child(2){grid-column:1/-1;grid-row:auto}}@media(max-width:640px){.card,.ins{grid-column:span 12}main{padding:12px}}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px;padding:16px 0 4px;border-top:1px solid #27396a;color:var(--m);font-size:12px}
+footer div{display:flex;gap:8px}footer a{display:grid;place-items:center;width:36px;height:36px;border:1px solid #304778;border-radius:50%;color:var(--m);transition:color .2s,border-color .2s,background .2s,transform .2s}footer a:hover,footer a:focus-visible{color:#fff;border-color:#5b8def;background:#1b2d55;transform:translateY(-2px)}
+</style></head><body><main>
+<header><div><h1><span style="color:var(--t)">❀</span> LOTUS</h1><h2>Retail Intelligence: Executive Performance Dashboard</h2><p id="per"></p></div>
+<nav><button data-p="0" aria-pressed="true">Executive intelligence</button><button data-p="1" aria-pressed="false">Commercial deep dive</button><button id="reset">Reset filters</button></nav></header>
+<details><summary>Filters</summary><div id="f"></div></details><div id="chips"></div>
+<p id="msg" role="status">Loading data…</p>
+<script>
+(function(){function fail(t){var m=document.getElementById('msg');if(m){m.setAttribute('role','alert');m.style.color='#F28BA8';m.textContent='The dashboard could not load: '+t+' Reload the page, or upload index.html to Netlify again.'}}
+window.addEventListener('error',function(e){if(e.message)fail(e.message+' (line '+e.lineno+').')});
+window.addEventListener('load',function(){var m=document.getElementById('msg');if(m&&m.textContent.indexOf('Loading')===0)fail('the data script did not run. The file may be incomplete.')})})();
+</script>
+<noscript><p>JavaScript is required to view this dashboard.</p></noscript>
+<div id="p0"><div class="grid" id="kpi"></div>
+<h2>What the data is telling us</h2><p></p><div class="grid" id="ins"></div><div class="grid">
+<section class="card w"><div class="head"><h2>Is growth bringing profit?</h2><select id="gran" aria-label="Time grain"><option value="7">Monthly</option><option value="q">Quarterly</option><option value="4">Yearly</option></select></div><p id="gn"></p><div class="ch" id="trend" role="img" aria-label="Net sales and profit over time"></div></section>
+<section class="card"><h2>Which regions earn well, not just sell?</h2><p>Dashed lines: 15% target and average regional sales. Click to filter.</p><div class="ch" id="reg" role="img" aria-label="Region sales versus margin"></div></section>
+<section class="card"><h2>Regional ranking</h2><div class="scroll" id="regt"></div></section>
+<section class="card"><h2>Where do sales and profit come from?</h2><p>Red margin labels are below target. Click to filter.</p><div class="ch" id="cat" role="img" aria-label="Category sales and profit"></div><div class="scroll" id="catt"></div></section>
+<section class="card"><h2>From gross sales to profit</h2><p>How discounts and cost reduce revenue</p><div class="ch" id="wf" role="img" aria-label="Waterfall from gross sales to profit"></div></section>
+<section class="card w"><h2>Are discounts destroying profit?</h2><p id="dn"></p><div class="ch" id="disc" role="img" aria-label="Sales and margin by discount band"></div><div class="scroll" id="disct"></div></section></div></div>
+<div id="p1" hidden><div class="grid">
+<section class="card"><div class="head"><h2>Which products lead or lose?</h2><select id="rank" aria-label="Product ranking"><option value="s">Top 10 by net sales</option><option value="p">Top 10 by profit</option><option value="b">Bottom 10 by profit</option></select></div><div class="ch" id="prod"></div></section>
+<section class="card"><h2>Product profitability matrix</h2><p>Right and above the line deserves investment</p><div class="ch" id="mx"></div></section>
+<section class="card w"><h2>Category to subcategory</h2><p>Area is net sales, red is below target. Click a category to drill in; use the breadcrumb to return.</p><div class="ch" id="tree"></div><div class="scroll" id="subt"></div></section>
+<section class="card w"><h2>Customer segments</h2><div class="scroll" id="segt"></div></section>
+<section class="card"><h2>Sales channels</h2><div class="scroll" id="cht"></div></section><section class="card"><h2>Payment methods</h2><div class="scroll" id="payt"></div></section>
+<section class="card w"><div class="head"><h2>Transaction lines</h2><input id="q" type="search" placeholder="Search order, product, region" aria-label="Search transactions"></div><div class="scroll" id="tx"></div><nav><button id="prev">Previous</button><span id="pg"></span><button id="next">Next</button></nav></section></div></div>
+<footer><span>By Sondos ElSayed | Data Analyst</span><div>
+<a href="mailto:sunduselsayed@gmail.com" aria-label="Email Sondos ElSayed" title="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+<a href="https://www.linkedin.com/in/sondos-elsayed/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile of Sondos ElSayed" title="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 3.3 0 3.9 2.1 3.9 4.9V21h-4v-6c0-1.4 0-3-1.8-3s-2 1.4-2 2.9V21H9.5z"/></svg></a></div></footer>
+</main></body></html>
